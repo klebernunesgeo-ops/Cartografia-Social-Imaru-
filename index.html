@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Território pesqueiro de Imaruí em 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: maquete de território, clara e respeitosa, feita para conversar com pescadores
+   IDEA: a maquete em relevo sobre a mesa da oficina, com alfinetes numerados
+   PICTURE: o próprio modelo 3D, grande, com os números dos conflitos
+   COLOUR and TYPE: verde-lagoa profundo, laranja do projeto, verde-folha; Parkinsans
+   LAYOUT: título curto, maquete larga, painel de camadas e lista de conflitos ao lado (abaixo no celular) */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#0c1f1d);--ink:light-dark(#13140e,#eef2ea);--deep:light-dark(#053e39,#a3ccaa);--card:light-dark(#ffffff,#132c29);--line:light-dark(#d9d4c4,#24413d);--or:#f16800;--leaf:#a3ccaa;--mut:light-dark(#4b5a55,#b8c6bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Parkinsans',system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:0;color:var(--deep);text-wrap:balance;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px max(4vw,16px) 10px;display:flex;gap:16px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.top p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:8px max(4vw,16px) 28px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2f5f6b,#0d2629);min-height:clamp(420px,70vh,760px)}
+model-viewer{width:100%;height:100%;position:absolute;inset:0;--poster-color:transparent;--progress-bar-color:#f16800}
+.load{position:absolute;inset:auto 0 50% 0;text-align:center;color:#eef2ea;font-weight:600;pointer-events:none}
+.hs{border:0;cursor:pointer;font:inherit;transition:opacity .2s}
+.hs:not([data-visible]){opacity:.25}
+.pt{width:30px;height:30px;border-radius:50%;background:#f16800;color:#fff;font-weight:800;font-size:14px;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.45)}
+.ar{width:32px;height:32px;border-radius:7px;background:#fff;color:#c2185b;font-weight:800;font-size:16px;box-shadow:0 0 0 2px #c2185b,0 3px 8px rgba(0,0,0,.45)}
+.lc{background:none;padding:0;display:flex;align-items:center;gap:5px;transform:translateX(50%)}
+.lc::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #fff;flex:none}
+.lc.Norte::before{background:#2f80ed}.lc.Centro::before{background:#9b51e0}.lc.Sul::before{background:#00b3a4}
+.lc span{color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
+.hide-p .pt,.hide-a .ar,.hide-l .lc{display:none}
+.arbtn{position:absolute;right:14px;bottom:14px;background:#f16800;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px 'Parkinsans',sans-serif;min-height:44px}
+.info{position:absolute;left:14px;bottom:14px;max-width:min(420px,calc(100% - 28px));background:rgba(5,62,57,.92);color:#eef2ea;border-radius:14px;padding:14px 16px;display:none}
+.info.on{display:block}.info b{color:#ffb36b}.info button{float:right;background:none;border:0;color:#eef2ea;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.hint{position:absolute;left:14px;top:12px;color:#dfe9e4;font-size:13px;background:rgba(0,0,0,.35);border-radius:8px;padding:4px 10px}
+</style>
+<header class="top">
+<div><h1>Território pesqueiro de Imaruí em 3D</h1>
+<p>Maquete digital do relevo do município com os conflitos apontados pelos pescadores e pescadoras na cartografia social. Gire com o dedo ou o mouse, aproxime e toque nos números. No celular, use o botão “Ver na mesa (RA)” para colocar a maquete sobre a mesa.</p></div>
+</header>
+<main class="wrap">
+<section class="stage" id="stage">
+<model-viewer id="mv" src="territorio_imarui.glb" alt="Maquete 3D do território pesqueiro de Imaruí com a Lagoa e os conflitos mapeados" camera-controls touch-action="pan-y" shadow-intensity="0.8" exposure="1.05" environment-image="neutral" camera-orbit="0deg 52deg auto" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 85deg auto" interpolation-decay="120" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto">
+<button class="hs pt" slot="hotspot-p1" data-position="-0.2953m 0.0041m 0.4262m" data-normal="0m 1m 0m" data-k="p" data-t="Avanço sobre as áreas de mangue: especulação imobiliária e piscicultura" data-n="1">1</button>
+<button class="hs pt" slot="hotspot-p2" data-position="-0.2842m 0.0042m 0.349m" data-normal="0m 1m 0m" data-k="p" data-t="Pressão sobre as áreas de mangue" data-n="2">2</button>
+<button class="hs pt" slot="hotspot-p3" data-position="-0.0968m 0.0041m 0.4035m" data-normal="0m 1m 0m" data-k="p" data-t="Impedimento de acesso à ilha" data-n="3">3</button>
+<button class="hs pt" slot="hotspot-p4" data-position="-0.2031m 0.0041m 0.2221m" data-normal="0m 1m 0m" data-k="p" data-t="Despejo de agrotóxicos e sedimentos na foz do Rio Aratingaúba" data-n="4">4</button>
+<button class="hs pt" slot="hotspot-p5" data-position="-0.152m 0.0041m 0.2238m" data-normal="0m 1m 0m" data-k="p" data-t="Pressão sobre as áreas úmidas" data-n="5">5</button>
+<button class="hs pt" slot="hotspot-p6" data-position="-0.1185m 0.0041m 0.2623m" data-normal="0m 1m 0m" data-k="p" data-t="Caminhos tradicionais de pesca obstruídos" data-n="6">6</button>
+<button class="hs pt" slot="hotspot-p7" data-position="0.0021m 0.0041m 0.327m" data-normal="0m 1m 0m" data-k="p" data-t="Assoreamento do rio impede a saída das embarcações" data-n="7">7</button>
+<button class="hs pt" slot="hotspot-p8" data-position="0.0446m 0.0045m 0.4192m" data-normal="0m 1m 0m" data-k="p" data-t="Urbanização e uso de ranchos por não pescadores" data-n="8">8</button>
+<button class="hs pt" slot="hotspot-p9" data-position="0.2674m 0.0049m 0.4304m" data-normal="0m 1m 0m" data-k="p" data-t="Pressão imobiliária" data-n="9">9</button>
+<button class="hs pt" slot="hotspot-p10" data-position="0.3159m 0.0079m 0.2896m" data-normal="0m 1m 0m" data-k="p" data-t="Pressão imobiliária" data-n="10">10</button>
+<button class="hs pt" slot="hotspot-p11" data-position="0.435m 0.0063m 0.0027m" data-normal="0m 1m 0m" data-k="p" data-t="Substituição da pesca por pousadas" data-n="11">11</button>
+<button class="hs pt" slot="hotspot-p12" data-position="0.4452m 0.0062m -0.077m" data-normal="0m 1m 0m" data-k="p" data-t="Iluminação excessiva de casas de pessoas de fora espanta o pescado" data-n="12">12</button>
+<button class="hs pt" slot="hotspot-p13" data-position="0.4799m 0.0041m -0.3197m" data-normal="0m 1m 0m" data-k="p" data-t="Agrotóxicos do arroz" data-n="13">13</button>
+<button class="hs ar" slot="hotspot-aA" data-position="0.4309m 0.0198m -0.1269m" data-normal="0m 1m 0m" data-k="a" data-t="Uso de agrotóxicos na rizicultura" data-n="A">A</button>
+<button class="hs ar" slot="hotspot-aB" data-position="0.0529m 0.0046m 0.4193m" data-normal="0m 1m 0m" data-k="a" data-t="Uso de ranchos de pesca por não pescadores artesanais" data-n="B">B</button>
+<button class="hs ar" slot="hotspot-aC" data-position="0.2586m 0.0175m 0.3167m" data-normal="0m 1m 0m" data-k="a" data-t="Dificuldade de acesso à praia por especulação imobiliária" data-n="C">C</button>
+<button class="hs ar" slot="hotspot-aD" data-position="-0.0903m 0.0041m 0.3094m" data-normal="0m 1m 0m" data-k="a" data-t="Dificuldade de acesso à praia por especulação imobiliária" data-n="D">D</button>
+<button class="hs lc Sul" slot="hotspot-l1" data-position="-0.2248m 0.0049m -0.2278m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="Aratingaúba"><span>Aratingaúba</span></button>
+<button class="hs lc Sul" slot="hotspot-l4" data-position="-0.2986m 0.0049m 0.0889m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="Costa de Baixo"><span>Costa de Baixo</span></button>
+<button class="hs lc Sul" slot="hotspot-l5" data-position="-0.4158m 0.007m 0.096m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="São Tomás"><span>São Tomás</span></button>
+<button class="hs lc Sul" slot="hotspot-l7" data-position="-0.2935m 0.0044m 0.2955m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="Samambaia"><span>Samambaia</span></button>
+<button class="hs lc Sul" slot="hotspot-l8" data-position="-0.3133m 0.0061m 0.4331m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="Sítio Novo"><span>Sítio Novo</span></button>
+<button class="hs lc Norte" slot="hotspot-l9" data-position="0.2059m 0.0046m 0.1955m" data-normal="0m 1m 0m" data-k="l" data-t="Território Norte" data-n="Ribeirão do Cangueri"><span>Ribeirão do Cangueri</span></button>
+<button class="hs lc Norte" slot="hotspot-l11" data-position="0.2806m 0.0051m -0.0669m" data-normal="0m 1m 0m" data-k="l" data-t="Território Norte" data-n="Figueira Grande"><span>Figueira Grande</span></button>
+<button class="hs lc Centro" slot="hotspot-l12" data-position="0.0524m 0.0044m 0.4214m" data-normal="0m 1m 0m" data-k="l" data-t="Território Centro" data-n="Imaruí (sede)"><span>Imaruí (sede)</span></button>
+<button class="hs lc Norte" slot="hotspot-l15" data-position="0.2848m 0.0047m 0.2713m" data-normal="0m 1m 0m" data-k="l" data-t="Território Norte" data-n="Itapeva"><span>Itapeva</span></button>
+<button class="hs lc Norte" slot="hotspot-l16" data-position="0.4132m 0.0057m -0.0325m" data-normal="0m 1m 0m" data-k="l" data-t="Território Norte" data-n="Praia Vermelha"><span>Praia Vermelha</span></button>
+<button class="hs lc Norte" slot="hotspot-l18" data-position="0.3165m 0.0077m 0.4137m" data-normal="0m 1m 0m" data-k="l" data-t="Território Norte" data-n="Itaguaçu"><span>Itaguaçu</span></button>
+<button class="hs lc Norte" slot="hotspot-l20" data-position="0.3868m 0.0072m 0.1575m" data-normal="0m 1m 0m" data-k="l" data-t="Território Norte" data-n="Cangueri de Fora"><span>Cangueri de Fora</span></button>
+<button class="hs lc Sul" slot="hotspot-l21" data-position="-0.1367m 0.0065m 0.1462m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="Rio das Garças"><span>Rio das Garças</span></button>
+<button class="hs lc Sul" slot="hotspot-l22" data-position="-0.1247m 0.0053m 0.2458m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="Fazenda Rio das Garças"><span>Fazenda Rio das Garças</span></button>
+<button class="hs lc Sul" slot="hotspot-l23" data-position="-0.0912m 0.0046m 0.2666m" data-normal="0m 1m 0m" data-k="l" data-t="Território Sul" data-n="Recanto das Flores"><span>Recanto das Flores</span></button>
+<button class="hs lc Centro" slot="hotspot-l24" data-position="-0.0703m 0.0094m 0.3433m" data-normal="0m 1m 0m" data-k="l" data-t="Território Centro" data-n="Ponta Grossa"><span>Ponta Grossa</span></button>
+<button class="hs lc Centro" slot="hotspot-l25" data-position="-0.0127m 0.0041m 0.3338m" data-normal="0m 1m 0m" data-k="l" data-t="Território Centro" data-n="Ribeirão de Imaruí"><span>Ribeirão de Imaruí</span></button>
+<button class="hs lc Centro" slot="hotspot-l26" data-position="0.024m 0.0042m 0.3688m" data-normal="0m 1m 0m" data-k="l" data-t="Território Centro" data-n="Praia do Lessa"><span>Praia do Lessa</span></button>
+<button class="hs lc Centro" slot="hotspot-l27" data-position="0.1011m 0.0094m 0.4597m" data-normal="0m 1m 0m" data-k="l" data-t="Território Centro" data-n="Prainha"><span>Prainha</span></button>
+<button class="hs lc Centro" slot="hotspot-l28" data-position="0.1354m 0.0053m 0.4053m" data-normal="0m 1m 0m" data-k="l" data-t="Território Centro" data-n="Taquaraçutuba"><span>Taquaraçutuba</span></button>
+<button class="hs lc Centro" slot="hotspot-l29" data-position="0.188m 0.0095m 0.4384m" data-normal="0m 1m 0m" data-k="l" data-t="Território Centro" data-n="Tamborete"><span>Tamborete</span></button>
+<button class="hs lc Norte" slot="hotspot-l30" data-position="0.4619m 0.0044m -0.161m" data-normal="0m 1m 0m" data-k="l" data-t="Território Norte" data-n="Nazaré"><span>Nazaré</span></button>
+<button slot="ar-button" class="arbtn">Ver na mesa (RA)</button>
+<div class="load" slot="poster">Carregando a maquete…</div>
+</model-viewer>
+<div class="hint">Norte para o fundo · relevo exagerado 2×</div>
+<div class="info" id="info"><button aria-label="Fechar" id="ix">×</button><div id="it"></div></div>
+</section>
+<style>
+aside{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{font-size:17px;margin:0 0 10px;color:var(--deep)}
+.tg{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:#f16800}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px 'Parkinsans',sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+.lg{display:grid;gap:6px;font-size:14px;margin-top:10px}
+.lg i{display:inline-block;width:26px;height:5px;border-radius:3px;vertical-align:middle;margin-right:8px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:360px;overflow:auto}
+ol button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px;color:var(--ink);font:14px/1.35 'Parkinsans',sans-serif;cursor:pointer;min-height:44px}
+ol button:hover,ol button:focus-visible{background:color-mix(in srgb,var(--leaf) 30%,transparent)}
+ol b{flex:none;width:26px;height:26px;border-radius:50%;background:#f16800;color:#fff;display:grid;place-items:center;font-size:13px}
+ol b.lt{border-radius:6px;background:#fff;color:#c2185b;box-shadow:inset 0 0 0 2px #c2185b}
+.cr{font-size:13px;color:var(--mut);line-height:1.45}
+</style>
+<aside>
+<div class="card"><h2>Camadas</h2>
+<div class="seg"><button id="bC" aria-pressed="true">Cartografia social</button><button id="bO" aria-pressed="false">Só a imagem</button></div>
+<label class="tg"><input type="checkbox" id="cP" checked> Pontos de conflito</label>
+<label class="tg"><input type="checkbox" id="cA" checked> Áreas de conflito (letras)</label>
+<label class="tg"><input type="checkbox" id="cL" checked> Comunidades dos três territórios</label>
+<div class="lg">
+<span><i style="background:#ffae00"></i>Orla vinculada aos territórios pesqueiros</span>
+<span><i style="background:#1f6fff"></i>Orla com outras ocupações ou desocupada</span>
+<span><i style="background:#ffd23f"></i>Área: agrotóxicos na rizicultura</span>
+<span><i style="background:#ff8c1a"></i>Área: ranchos usados por não pescadores</span>
+<span><i style="background:#ff3d6e"></i>Área: acesso à praia e especulação imobiliária</span>
+<span><i style="background:#2f80ed;width:12px;height:12px;border-radius:50%"></i>Norte <i style="background:#9b51e0;width:12px;height:12px;border-radius:50%;margin-left:10px"></i>Centro <i style="background:#00b3a4;width:12px;height:12px;border-radius:50%;margin-left:10px"></i>Sul</span>
+</div></div>
+<div class="card"><h2>Conflitos apontados</h2><ol id="list"><li><button data-go="p1"><b>1</b><span>Avanço sobre as áreas de mangue: especulação imobiliária e piscicultura</span></button></li><li><button data-go="p2"><b>2</b><span>Pressão sobre as áreas de mangue</span></button></li><li><button data-go="p3"><b>3</b><span>Impedimento de acesso à ilha</span></button></li><li><button data-go="p4"><b>4</b><span>Despejo de agrotóxicos e sedimentos na foz do Rio Aratingaúba</span></button></li><li><button data-go="p5"><b>5</b><span>Pressão sobre as áreas úmidas</span></button></li><li><button data-go="p6"><b>6</b><span>Caminhos tradicionais de pesca obstruídos</span></button></li><li><button data-go="p7"><b>7</b><span>Assoreamento do rio impede a saída das embarcações</span></button></li><li><button data-go="p8"><b>8</b><span>Urbanização e uso de ranchos por não pescadores</span></button></li><li><button data-go="p9"><b>9</b><span>Pressão imobiliária</span></button></li><li><button data-go="p10"><b>10</b><span>Pressão imobiliária</span></button></li><li><button data-go="p11"><b>11</b><span>Substituição da pesca por pousadas</span></button></li><li><button data-go="p12"><b>12</b><span>Iluminação excessiva de casas de pessoas de fora espanta o pescado</span></button></li><li><button data-go="p13"><b>13</b><span>Agrotóxicos do arroz</span></button></li><li><button data-go="aA"><b class="lt">A</b><span>Uso de agrotóxicos na rizicultura</span></button></li><li><button data-go="aB"><b class="lt">B</b><span>Uso de ranchos de pesca por não pescadores artesanais</span></button></li><li><button data-go="aC"><b class="lt">C</b><span>Dificuldade de acesso à praia por especulação imobiliária</span></button></li><li><button data-go="aD"><b class="lt">D</b><span>Dificuldade de acesso à praia por especulação imobiliária</span></button></li></ol></div>
+<div class="card cr">Relevo: MDT de 1 m do município, reamostrado para 75 m e exagerado 2× na vertical. Imagem: ortofoto do município (0,39 m) e, fora dele, Google Satellite. Conflitos: apontamentos dos pescadores e pescadoras nas oficinas de cartografia social do Projeto Pescando Futuros Sustentáveis (2026). Orla dos territórios adaptada de Alípio (2018). Maquete com 1,2 m de largura em realidade aumentada (cerca de 1:18.000 na horizontal).<br>Geoprocessamento: Geógrafo Kleber Nunes Pereira – CREA/SC 070726-2.</div>
+</aside>
+</main>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+{
+const mv=document.getElementById('mv'),info=document.getElementById('info'),it=document.getElementById('it'),stage=document.getElementById('stage');
+let orig=null,orto=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(b){
+  const k=b.dataset.k,n=b.dataset.n,t=b.dataset.t;
+  it.innerHTML=k==='p'?`<b>Conflito ${esc(n)}</b><br>${esc(t)}`:k==='a'?`<b>Área ${esc(n)}</b><br>${esc(t)}`:`<b>${esc(n)}</b><br>${esc(t)}`;
+  info.classList.add('on');
+  const p=b.dataset.position.split(' ').map(parseFloat);
+  mv.cameraTarget=`${p[0]}m ${p[1]}m ${p[2]}m`;
+  mv.cameraOrbit='auto 50deg 0.55m';
+}
+mv.querySelectorAll('.hs').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();show(b)}));
+document.getElementById('ix').addEventListener('click',()=>{info.classList.remove('on');mv.cameraTarget='auto auto auto';mv.cameraOrbit='0deg 52deg auto'});
+document.getElementById('list').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const b=mv.querySelector(`[slot="hotspot-${g.dataset.go}"]`);if(b){show(b);stage.scrollIntoView({behavior:'smooth',block:'start'})}});
+const tog=(id,cls)=>document.getElementById(id).addEventListener('change',e=>mv.classList.toggle(cls,!e.target.checked));
+tog('cP','hide-p');tog('cA','hide-a');tog('cL','hide-l');
+mv.addEventListener('load',async()=>{
+  try{const m=mv.model.materials.find(x=>x.name==='superficie');orig=m.pbrMetallicRoughness.baseColorTexture.texture;}catch(e){}
+});
+async function setTex(which){
+  try{
+    const m=mv.model.materials.find(x=>x.name==='superficie');
+    if(which==='o'){if(!orto)orto=await mv.createTexture('textura_orto.jpg');m.pbrMetallicRoughness.baseColorTexture.setTexture(orto)}
+    else if(orig){m.pbrMetallicRoughness.baseColorTexture.setTexture(orig)}
+  }catch(e){}
+  document.getElementById('bC').setAttribute('aria-pressed',which==='c');document.getElementById('bO').setAttribute('aria-pressed',which==='o');
+}
+document.getElementById('bC').addEventListener('click',()=>setTex('c'));
+document.getElementById('bO').addEventListener('click',()=>setTex('o'));
+}
+</script>
+</body>
+</html>
